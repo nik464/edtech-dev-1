@@ -4689,3 +4689,45 @@
 2025-11-17 05:00:06,483  INFO     celery.app.trace          Task heartbeat[482e0e24-61cc-470e-ab41-d90c19d8a5b5] succeeded in 0.027751119000640756s: None
 2025-11-17 05:00:06,498  INFO     celery.app.trace          Task survey_start_notifications[03e3be30-9d7c-4142-bc7a-7197031bed02] succeeded in 0.042257171000528615s: None
 2025-11-17 05:00:06,500  INFO     celery.app.trace          Task indico_vc_zoom.task.refresh_token[da0b2487-528f-46d9-b1c5-6daffe0718a4] succeeded in 0.046298702000058256s: None
+2025-11-17 05:04:26,695  WARNING  celery.redirected         Process Beat:
+2025-11-17 05:04:26,696  WARNING  celery.redirected         Traceback (most recent call last):
+2025-11-17 05:04:26,696  WARNING  celery.redirected           File "/opt/indico/.venv/lib/python3.12/site-packages/celery/beat.py", line 649, in start
+    self.scheduler._do_sync()
+2025-11-17 05:04:26,696  WARNING  celery.redirected           File "/opt/indico/.venv/lib/python3.12/site-packages/celery/beat.py", line 428, in _do_sync
+    self.sync()
+2025-11-17 05:04:26,696  WARNING  celery.redirected           File "/opt/indico/.venv/lib/python3.12/site-packages/celery/beat.py", line 599, in sync
+    self._store.sync()
+2025-11-17 05:04:26,696  WARNING  celery.redirected           File "/opt/indico/.pyenv/versions/3.12.12/lib/python3.12/shelve.py", line 168, in sync
+    self[key] = entry
+    ~~~~^^^^^
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.pyenv/versions/3.12.12/lib/python3.12/shelve.py", line 125, in __setitem__
+    self.dict[key.encode(self.keyencoding)] = f.getvalue()
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.pyenv/versions/3.12.12/lib/python3.12/dbm/dumb.py", line 209, in __setitem__
+    self._index[key] = self._setval(pos, val)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.pyenv/versions/3.12.12/lib/python3.12/dbm/dumb.py", line 173, in _setval
+    with _io.open(self._datfile, 'rb+') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-17 05:04:26,697  WARNING  celery.redirected         PermissionError: [Errno 13] Permission denied: b'/opt/indico/tmp/celerybeat-schedule.dat'
+2025-11-17 05:04:26,697  WARNING  celery.redirected         
+During handling of the above exception, another exception occurred:
+2025-11-17 05:04:26,697  WARNING  celery.redirected         Traceback (most recent call last):
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.venv/lib/python3.12/site-packages/billiard/process.py", line 323, in _bootstrap
+    self.run()
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.venv/lib/python3.12/site-packages/celery/beat.py", line 718, in run
+    self.service.start(embedded_process=True)
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.venv/lib/python3.12/site-packages/celery/beat.py", line 653, in start
+    self.sync()
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.venv/lib/python3.12/site-packages/celery/beat.py", line 656, in sync
+    self.scheduler.close()
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.venv/lib/python3.12/site-packages/celery/beat.py", line 602, in close
+    self.sync()
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.venv/lib/python3.12/site-packages/celery/beat.py", line 599, in sync
+    self._store.sync()
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.pyenv/versions/3.12.12/lib/python3.12/shelve.py", line 172, in sync
+    self.dict.sync()
+2025-11-17 05:04:26,697  WARNING  celery.redirected           File "/opt/indico/.pyenv/versions/3.12.12/lib/python3.12/dbm/dumb.py", line 130, in _commit
+    with self._io.open(self._dirfile, 'w', encoding="Latin-1") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-17 05:04:26,697  WARNING  celery.redirected         PermissionError: [Errno 13] Permission denied: b'/opt/indico/tmp/celerybeat-schedule.dir'
