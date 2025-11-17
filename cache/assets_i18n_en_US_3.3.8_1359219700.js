@@ -1,0 +1,1 @@
+window.TRANSLATIONS = {"custom_footer":{"":{"domain":"custom_footer","lang":"en_US"}},"indico":{"":{"domain":"indico","lang":"en_US"}},"themes_canonical":{"":{"domain":"themes_canonical","lang":"en_US"}},"vc_zoom":{"":{"domain":"vc_zoom","lang":"en_US"}}};

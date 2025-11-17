@@ -1,0 +1,6 @@
+{% extends 'layout/base.html' %}
+
+{% block footer_scripts %}
+    {{ super() }}
+    <script src="{{ url_for('static', filename='custom/files/nielit-workshops.js') }}"></script>
+{% endblock %}
